@@ -1,0 +1,30 @@
+{
+  "checked_date": "2026-12-07",
+  "public_url": "https://da301-tuoi-moi-ngay.onrender.com/",
+  "health_status": 200,
+  "datasets_status": 200,
+  "github_runtime_commit": "a41eafacfc356605206562640fe91e904647ae97",
+  "render_service_id": "srv-dcb5232vcj2c73c3bifg",
+  "render_deploy_id": "dep-dcb523ivcj2c73c3bjog",
+  "render_plan": "free",
+  "anonymous_browser": true,
+  "human_approval_stages_tested": 4,
+  "test_reviewer_is_automated": true,
+  "chart_previews_loaded": true,
+  "kpi_comparison_rows": 6,
+  "mobile_width_px": 390,
+  "mobile_no_horizontal_overflow": true,
+  "browser_page_errors": [],
+  "download_only_after_final_approval": true,
+  "download_files": 47,
+  "download_csv_files": 26,
+  "download_manifest_hashes_verified": true,
+  "download_zip_sha256": "1f75bd60a7a87c6f34c14f61c7d5cdbacf89f0d7ba04b29eba003379982dab50",
+  "requires_local_machine": false,
+  "requires_ai_api_key": false,
+  "limitations": [
+    "Free hosting may sleep and needs time to wake up.",
+    "Active review sessions are in memory; a service restart requires a new run.",
+    "Save the downloaded ZIP before reloading the page."
+  ]
+}

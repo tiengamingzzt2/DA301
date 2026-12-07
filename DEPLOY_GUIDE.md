@@ -1,5 +1,7 @@
 # Triển khai Web Agent Tươi Mỗi Ngày
 
+**Bản đang hoạt động:** https://da301-tuoi-moi-ngay.onrender.com/ . Docker trên Render hiện phục vụ cả giao diện và Python cùng URL; Vercel chỉ chuyển hướng tới địa chỉ này. Đã kiểm thử HTTPS với bốn bước duyệt và gói 47 tệp. Xem [cấu hình triển khai hiện hành](DEPLOY_ONLINE.md) và [bằng chứng](outputs/logs/render_public_demo.json). Phần mô tả Vercel–Render bên dưới là phương án tách hai dịch vụ khi cần.
+
 Web Agent gồm **Next.js App Router, Tailwind CSS và Recharts trên Vercel** cùng **FastAPI trên Render**. Điểm vào backend là `web_app/api/index.py`. API gọi bộ điều phối `agent_core/pipeline.py` dùng cùng bốn Skill Python như CLI. Phiên chạy nhận các sự kiện SSE theo từng Skill và Gate, rồi nhận các bảng và tệp vừa sinh để hiển thị hoặc tải xuống.
 
 ## 1. Vì sao dùng Render cho backend

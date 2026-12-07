@@ -1,5 +1,7 @@
 # Triển khai online — cấu trúc đã sắp xếp lại
 
+**Bản công khai đã kiểm thử ngày 07/12/2026:** https://da301-tuoi-moi-ngay.onrender.com/ . Không cần đăng nhập hoặc key AI. Bốn bước duyệt, biểu đồ, sáu KPI và gói 47 tệp đã được kiểm tra qua HTTPS; bằng chứng tại `outputs/logs/render_public_demo.json`. `vercel.json` hiện chuyển hướng link Vercel tới bản chạy chung này.
+
 Mã chạy nằm trong các thư mục được giữ nguyên cấu trúc. Không kéo từng tệp con ra thư mục gốc khi tải lên GitHub.
 
 ```text
@@ -37,9 +39,11 @@ Docker có hai giai đoạn: Node 24 build Next.js thành các tệp tĩnh; Pyth
 
 Chỉ chạy một process Uvicorn vì phiên chờ duyệt nằm trong RAM. Mỗi điểm chờ tối đa 15 phút. Sau khi Render báo Live, kiểm tra trang chủ, `/api/health`, chạy bộ chuẩn, duyệt đủ bốn bước và tải ZIP.
 
-URL công khai chỉ được điền vào hồ sơ sau khi triển khai thành công và kiểm thử thực tế. Hiện chưa có xác nhận URL Render hoạt động.
+URL Render nêu trên đã được triển khai và kiểm thử thực tế. Phiên duyệt trong bằng chứng là kiểm thử tự động, không phải phê duyệt chuyên môn của nhóm.
 
 ## Cách B — Vercel cho giao diện, máy chủ Python riêng
+
+Đây là cấu hình thay thế. Khi dùng cách B, bỏ mảng `redirects` trong `vercel.json` trước khi build để Vercel phục vụ giao diện trực tiếp.
 
 Với cấu hình `vercel.json` ở gốc repository, đặt **Root Directory = `.`**. Vercel chạy cài đặt và build trong `web_app`, rồi phục vụ `web_app/out`. Cấu hình này sửa trường hợp Vercel phục vụ thư mục gốc không có trang index, dẫn đến 404.
 
