@@ -20,5 +20,11 @@
     "PASS: canceled request cannot overwrite ready state"
   ],
   "regression_source": "web_app/tests/connection_recovery.mjs",
-  "public_deployment_verification": "pending"
+  "public_deployment_verification": "PASS",
+  "runtime_commit": "12177a0d98c56c03902439a54f9709c1120e9702",
+  "render_deploy_id": "dep-dcb5ij59el5s73bik6n0",
+  "public_fault_injection_tests": "All three browser regression checks passed on deployed Render UI",
+  "vercel_three_root_redirect_verified": true,
+  "vercel_three_lands_on": "https://da301-tuoi-moi-ngay.onrender.com/",
+  "vercel_three_javascript_errors": []
 }

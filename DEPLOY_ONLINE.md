@@ -1,6 +1,6 @@
 # Triển khai online — cấu trúc đã sắp xếp lại
 
-**Bản công khai đã kiểm thử ngày 07/12/2026:** https://da301-tuoi-moi-ngay.onrender.com/ . Không cần đăng nhập hoặc key AI. Bốn bước duyệt, biểu đồ, sáu KPI và gói 47 tệp đã được kiểm tra qua HTTPS; bằng chứng tại `outputs/logs/render_public_demo.json`. Cấu hình `vercel.json` đã chuẩn bị chuyển hướng tới bản chạy chung này; tên miền Vercel cũ hiện chưa được xác nhận áp dụng bản phát hành mới. Dùng URL Render để chạy và nộp bài.
+**Bản công khai đã kiểm thử ngày 07/12/2026:** https://da301-tuoi-moi-ngay.onrender.com/ . Không cần đăng nhập hoặc key AI. Bốn bước duyệt, biểu đồ, sáu KPI và gói 47 tệp đã được kiểm tra qua HTTPS; bằng chứng tại `outputs/logs/render_public_demo.json`. Đã kiểm thử chuyển hướng chính xác từ `da301-three.vercel.app` sang Render. Cần quy tắc riêng cho `/` để tránh trang HTML Vercel tải tệp JavaScript khác bản trên Render. `da301-nbvt.vercel.app` vẫn bị Vercel Authentication bảo vệ, nên dùng URL Render để chạy và nộp bài.
 
 Mã chạy nằm trong các thư mục được giữ nguyên cấu trúc. Không kéo từng tệp con ra thư mục gốc khi tải lên GitHub.
 
