@@ -1,0 +1,5 @@
+PASS novice: start instructions, default data, primary report/KPI downloads, 12-field post-cleaning table
+PASS upload: B to A selects correct mode; invalid replacement clears previous file and blocks run
+PASS network failure: stop status, previous-result label, disabled run, explicit reconnect recovery
+PASS novice mobile: wrapped statistic explanations and no document overflow
+PASS cold first visit: offline message and retry without reloading page

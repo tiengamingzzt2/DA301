@@ -1,0 +1,2 @@
+﻿n,mean,median,std,min,max,p25,p75,ddof,unit,skewness,top_one_pct_n,top_one_pct_revenue_share,sensitivity_mean_without_top_one_pct
+39834,298366.454536325752,258084.0,397216.79243806185,34450,19266000,142936.0,393432.0,1,VND/transaction,25.381385355056263,399,0.066787408082,281256.5580322049

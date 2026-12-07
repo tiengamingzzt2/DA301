@@ -1,0 +1,3 @@
+﻿id,statement,test
+H1,Giao dịch cận hạn có mức giảm giá cao hơn ngay cả khi đối chiếu trong cùng cửa hàng và nhóm hàng.,Hiệu giảm giá cận hạn trừ bình thường trong từng cửa hàng–nhóm hàng. Gộp hiệu về một giá trị/cửa hàng trước kiểm định dấu.
+H2,Cơ cấu nhóm hàng của giao dịch cận hạn khác cơ cấu nhóm hàng của giao dịch bình thường.,Chi-square bảng 2×K của giao dịch COMPLETED. Báo Cramér V và tỷ trọng từng nhóm hàng.

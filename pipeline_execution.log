@@ -1,0 +1,14 @@
+{"kind": "skill", "elapsed_seconds": 0.039, "skill": 1, "name": "Chuẩn bị dữ liệu", "status": "RUNNING"}
+{"kind": "log", "elapsed_seconds": 13.322, "message": "48480 = 45120 + 2880 + 480. Δ doanh thu nối = 0 VNĐ."}
+{"kind": "skill", "elapsed_seconds": 13.322, "skill": 1, "name": "Chuẩn bị dữ liệu", "status": "PASS", "seconds": 13.28}
+{"kind": "gate", "elapsed_seconds": 13.322, "gate": 1, "status": "PASS"}
+{"kind": "gate", "elapsed_seconds": 13.322, "gate": 2, "status": "PASS"}
+{"kind": "skill", "elapsed_seconds": 13.322, "skill": 2, "name": "EDA", "status": "RUNNING"}
+{"kind": "skill", "elapsed_seconds": 19.91, "skill": 2, "name": "EDA", "status": "PASS", "seconds": 6.588}
+{"kind": "skill", "elapsed_seconds": 19.91, "skill": 3, "name": "KPI", "status": "RUNNING"}
+{"kind": "log", "elapsed_seconds": 21.965, "message": "Gate 3 | 18/18 exact | edge cases=0", "sensitivity": {"full_delta": "-250567638", "sensitivity_delta": "-242557410"}}
+{"kind": "skill", "elapsed_seconds": 21.965, "skill": 3, "name": "KPI", "status": "PASS", "seconds": 2.054}
+{"kind": "gate", "elapsed_seconds": 21.965, "gate": 3, "status": "PASS"}
+{"kind": "skill", "elapsed_seconds": 21.965, "skill": 4, "name": "Chẩn đoán", "status": "RUNNING"}
+{"kind": "skill", "elapsed_seconds": 24.629, "skill": 4, "name": "Chẩn đoán", "status": "PASS", "seconds": 2.664}
+{"kind": "gate", "elapsed_seconds": 24.629, "gate": 4, "status": "PASS"}

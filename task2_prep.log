@@ -1,0 +1,4 @@
+Task 2 | Gate 1 PASS | Gate 2 PASS | 13.041 s
+48480 = 45120 + 2880 + 480
+Enriched=45120 | Revenue before=11885129350 | Revenue after=11885129350 | delta=0
+Event rows=72485 | event unique keys=36231 | monthly-unit keys=360

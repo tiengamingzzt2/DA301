@@ -1,0 +1,11 @@
+{
+  "context.csv": 360,
+  "events.csv": 72485,
+  "items.csv": 120,
+  "parties.csv": 6000,
+  "replay_batch.csv": 1050,
+  "source_A.csv": 24000,
+  "source_B.csv": 24480,
+  "targets.csv": 360,
+  "units.csv": 30
+}

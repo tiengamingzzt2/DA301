@@ -1,0 +1,3 @@
+﻿id,method,p_value,size,effect,effect_unit,statistic,detail,p_holm,result
+H1,Kiểm định dấu một phía theo cửa hàng,9.313225746154785e-10,30,0.1798082547969942,chênh tỷ lệ giảm giá,30.0,"120 cặp cửa hàng–nhóm hàng, 30 cửa hàng đủ cặp, 30 hiệu dương",1.862645149230957e-09,Ủng hộ
+H2,Chi-square cơ cấu nhóm hàng × nhóm hạn,0.8004613479503432,39834,0.005018586174651348,Cramér V,1.0032673773021274,"df=3, tần số kỳ vọng nhỏ nhất=2549.32",0.8004613479503432,Chưa đủ bằng chứng ủng hộ

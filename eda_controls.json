@@ -1,0 +1,159 @@
+{
+  "stats": {
+    "n": 39834,
+    "mean": "298366.454536325752",
+    "median": 258084.0,
+    "std": 397216.79243806185,
+    "min": 34450,
+    "max": 19266000,
+    "p25": 142936.0,
+    "p75": 393432.0,
+    "ddof": 1,
+    "unit": "VND/transaction",
+    "skewness": 25.381385355056263,
+    "top_one_pct_n": 399,
+    "top_one_pct_revenue_share": "0.066787408082",
+    "sensitivity_mean_without_top_one_pct": 281256.5580322049
+  },
+  "correlation": {
+    "method": "Spearman",
+    "rho": -0.5554958669899067,
+    "p_value": 0.0,
+    "p_display": "< 10⁻³⁰⁰",
+    "N_valid": 39834,
+    "N_excluded": 0,
+    "pearson_r": -0.5999846846685706,
+    "pearson_p": 0.0,
+    "shelf_skew": 0.0008600687903621462,
+    "discount_skew": 0.7349364762538264,
+    "shelf_kurtosis": -1.2063404411297818,
+    "discount_kurtosis": -0.21377952026143543,
+    "day_median_increases": 0,
+    "day_median_decreases": 1,
+    "day_median_unchanged": 13,
+    "discount_unique": 24,
+    "shelf_unique": 15
+  },
+  "histogram": [
+    {
+      "bin": 34450,
+      "count": 38789
+    },
+    {
+      "bin": 675502,
+      "count": 971
+    },
+    {
+      "bin": 1316553,
+      "count": 4
+    },
+    {
+      "bin": 1957605,
+      "count": 6
+    },
+    {
+      "bin": 2598657,
+      "count": 4
+    },
+    {
+      "bin": 3239708,
+      "count": 10
+    },
+    {
+      "bin": 3880760,
+      "count": 2
+    },
+    {
+      "bin": 4521812,
+      "count": 5
+    },
+    {
+      "bin": 5162863,
+      "count": 3
+    },
+    {
+      "bin": 5803915,
+      "count": 4
+    },
+    {
+      "bin": 6444967,
+      "count": 5
+    },
+    {
+      "bin": 7086018,
+      "count": 2
+    },
+    {
+      "bin": 7727070,
+      "count": 4
+    },
+    {
+      "bin": 8368122,
+      "count": 3
+    },
+    {
+      "bin": 9009173,
+      "count": 3
+    },
+    {
+      "bin": 9650225,
+      "count": 1
+    },
+    {
+      "bin": 10291277,
+      "count": 2
+    },
+    {
+      "bin": 10932328,
+      "count": 2
+    },
+    {
+      "bin": 11573380,
+      "count": 0
+    },
+    {
+      "bin": 12214432,
+      "count": 4
+    },
+    {
+      "bin": 12855483,
+      "count": 1
+    },
+    {
+      "bin": 13496535,
+      "count": 3
+    },
+    {
+      "bin": 14137587,
+      "count": 0
+    },
+    {
+      "bin": 14778638,
+      "count": 1
+    },
+    {
+      "bin": 15419690,
+      "count": 0
+    },
+    {
+      "bin": 16060742,
+      "count": 2
+    },
+    {
+      "bin": 16701793,
+      "count": 0
+    },
+    {
+      "bin": 17342845,
+      "count": 1
+    },
+    {
+      "bin": 17983897,
+      "count": 0
+    },
+    {
+      "bin": 18624948,
+      "count": 2
+    }
+  ]
+}

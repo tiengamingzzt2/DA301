@@ -1,0 +1,13 @@
+ValueError: Traceback (most recent call last):
+  File "/Users/macbook/Documents/DA 301/DA301_De07/tests/independent_kpi_audit.py", line 81, in <module>
+    main()
+  File "/Users/macbook/Documents/DA 301/DA301_De07/tests/independent_kpi_audit.py", line 75, in main
+    result = check(args.data, args.source)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/macbook/Documents/DA 301/DA301_De07/tests/independent_kpi_audit.py", line 56, in check
+    "near_share": divide(sums["near"], sums["n"])}
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/macbook/Documents/DA 301/DA301_De07/tests/independent_kpi_audit.py", line 47, in divide
+    return (num / den).quantize(Decimal("1e-12"), rounding=ROUND_HALF_UP)
+           ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'quantize'
