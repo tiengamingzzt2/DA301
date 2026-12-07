@@ -220,17 +220,18 @@ export default function WebAgent() {
         <div className="flex items-center gap-3">
           <div className="brand-icon"><ChartNoAxesCombined size={22} strokeWidth={2.2} aria-hidden /></div>
           <div><p className="text-sm font-bold tracking-tight text-white">Tươi Mỗi Ngày</p>
-            <p className="text-xs text-blue-200">Data Analytics Agent</p></div>
+            <p className="text-xs text-blue-200">Không gian phân tích bán hàng</p></div>
         </div>
         <span className={`api-state ${service}`}><i aria-hidden />{apiStatus}</span>
       </div>
     </header>
     <main className="mx-auto max-w-[1450px] px-5 pb-14 md:px-8">
       <div className="page-intro">
-        <p className="text-sm font-semibold text-blue-700">DA301 · Đề 07</p>
+        <p className="eyebrow">DA301 <span className="intro-dot" /> Đề 07 · Dữ liệu năm 2025</p>
         <h1>Hiệu quả bán hàng và rủi ro hạn sử dụng</h1>
         <p>Chạy dữ liệu lịch sử qua 4 Skill Python, theo dõi các chốt kiểm tra và xem kết quả theo phiên.</p>
         <p className="mt-3 text-sm text-slate-600">Lần đầu sử dụng: chọn <strong>Bộ chuẩn Đề 07</strong>, đặt mốc KPI, bấm <strong>Chạy Agent</strong> rồi xem và duyệt tại 4 điểm dừng. Sau điểm duyệt cuối, xem kết quả và tải báo cáo. Bộ chuẩn đã có đủ dữ liệu.</p>
+        <div className="intro-flow" aria-label="Cách sử dụng"><div><span>01</span><p><b>Chọn dữ liệu</b><small>Bộ đề chuẩn hoặc CSV của bạn</small></p></div><div><span>02</span><p><b>Đặt mốc & chạy</b><small>So sánh 6 KPI theo mục tiêu</small></p></div><div><span>03</span><p><b>Duyệt & nhận báo cáo</b><small>Kiểm tra tại 4 điểm quyết định</small></p></div></div>
       </div>
 
       {notice && <div className="notice mb-5" role="alert"><CircleAlert size={19} aria-hidden /><span>{notice}</span></div>}
@@ -238,7 +239,7 @@ export default function WebAgent() {
       {service === "offline" && <div className="notice mb-5"><span>Máy chủ xử lý chưa kết nối. Bạn có thể thử lại mà không cần tải lại trang.</span><button type="button" className="secondary" onClick={reconnect}>Thử kết nối lại</button></div>}
 
       <div className="workflow-grid">
-        <section className="panel">
+        <section className="panel setup-panel">
           <div className="flex items-start gap-3">
             <span className="section-icon"><Database size={18} aria-hidden /></span>
             <div><h2>Nguồn dữ liệu</h2><p className="section-intro mb-0">Bộ đề chuẩn hoặc một tệp CSV cho phiên kiểm tra.</p></div>
@@ -284,7 +285,7 @@ export default function WebAgent() {
           {service === "checking" && <p className="mt-3 text-xs text-slate-500">Đang kết nối máy chủ xử lý, vui lòng chờ trước khi chạy.</p>}
         </section>
 
-        <section className="panel" aria-label="Tiến trình phiên chạy">
+        <section className="panel progress-panel" aria-label="Tiến trình phiên chạy">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3"><span className="section-icon"><GitPullRequest size={18} aria-hidden /></span><h2>Tiến trình Agent</h2></div>
             <span className={`run-state ${stopped ? "stopped" : result && active !== "run" ? "done" : ""}`}>{resultStatus}</span>

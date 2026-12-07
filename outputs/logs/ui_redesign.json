@@ -1,0 +1,22 @@
+{
+  "checked_date": "2026-12-07",
+  "url": "https://da301-nbvt.vercel.app/",
+  "changes": [
+    "Modern slate and blue workspace with compact progress card",
+    "Vietnamese evidence titles with expandable data tables",
+    "Chart cards with individually matched observations, meaning, proposals and limits",
+    "Native accessible chart zoom with Escape close",
+    "Four-stage approval navigation and dedicated decision area",
+    "Responsive layout at 390px and desktop"
+  ],
+  "build_and_typescript": "PASS",
+  "visual_inspection": [
+    "home desktop",
+    "stage 2 desktop",
+    "stage 2 mobile"
+  ],
+  "browser_regression": "PASS: 4 chart/insight cards, 2 final charts, zoom/Escape, reviewer validation, approval submission, report contents, no page errors or horizontal overflow",
+  "test_input": "Real charts and decision support from a previously verified run; browser-only fixture, no production worker used",
+  "analysis_and_human_review_api_changed": false,
+  "public_deployment": "pending"
+}
