@@ -61,6 +61,7 @@ function Log({ events, title = "Nhật ký thực thi" }: { events: LogItem[]; t
 export default function WebAgent() {
   const [info, setInfo] = useState<Catalog | null>(null);
   const [service, setService] = useState<"checking" | "ready" | "offline">("checking");
+  const [connectionAttempt, setConnectionAttempt] = useState(1);
   const [mode, setMode] = useState<Mode>("standard");
   const [file, setFile] = useState<File | null>(null);
   const [active, setActive] = useState<Job | null>(null);
@@ -76,27 +77,32 @@ export default function WebAgent() {
   const [token, setToken] = useState("");
   const [reviews, setReviews] = useState<ReviewRecord[]>([]);
   const controller = useRef<AbortController | null>(null);
+  const connection = useRef<AbortController | null>(null);
   const busy = useRef(false);
   const uploadMax = info?.upload_max_bytes ?? 4_200_000;
 
   async function reconnect() {
+    connection.current?.abort();
+    const request = new AbortController();
+    connection.current = request;
     setService("checking");
+    setConnectionAttempt(1);
     setNotice("");
     try {
-      setInfo(await catalog(new AbortController().signal));
+      const data = await catalog(request.signal, setConnectionAttempt);
+      if (request.signal.aborted) return;
+      setInfo(data);
       setService("ready");
-    } catch {
+    } catch (error) {
+      if (request.signal.aborted) return;
       setService("offline");
-      setNotice("Chưa kết nối được máy chủ xử lý. Hãy kiểm tra lại kết nối hoặc thử lại sau ít phút.");
+      setNotice(error instanceof Error ? error.message : "Chưa kết nối được máy chủ xử lý. Hãy thử kết nối lại.");
     }
   }
 
   useEffect(() => {
-    const request = new AbortController();
-    catalog(request.signal).then((data) => { setInfo(data); setService("ready"); }).catch(() => {
-      if (!request.signal.aborted) setService("offline");
-    });
-    return () => { request.abort(); controller.current?.abort(); };
+    void reconnect();
+    return () => { connection.current?.abort(); controller.current?.abort(); };
   }, []);
 
   function selectFile(incoming: File | undefined) {
@@ -219,7 +225,8 @@ export default function WebAgent() {
       </div>
 
       {notice && <div className="notice mb-5" role="alert"><CircleAlert size={19} aria-hidden /><span>{notice}</span></div>}
-      {service === "offline" && <div className="notice mb-5"><span>Máy chủ xử lý chưa kết nối. Bấm kiểm tra lại trước khi chạy.</span><button type="button" className="secondary" onClick={reconnect}>Kiểm tra lại kết nối</button></div>}
+      {service === "checking" && <div className="notice mb-5" role="status"><span>Đang kiểm tra máy chủ · lần {connectionAttempt}/4. Nếu phản hồi chậm, hệ thống sẽ tự thử lại và báo kết quả.</span><button type="button" className="secondary" onClick={reconnect}>Thử kết nối lại</button></div>}
+      {service === "offline" && <div className="notice mb-5"><span>Máy chủ xử lý chưa kết nối. Bạn có thể thử lại mà không cần tải lại trang.</span><button type="button" className="secondary" onClick={reconnect}>Thử kết nối lại</button></div>}
 
       <div className="workflow-grid">
         <section className="panel">

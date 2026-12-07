@@ -1,0 +1,24 @@
+{
+  "checked_date": "2026-12-07",
+  "symptom": "UI stays at connecting indefinitely",
+  "reported_url": "https://da301-nbvt.vercel.app/",
+  "reported_url_requires_vercel_login": true,
+  "working_url": "https://da301-tuoi-moi-ngay.onrender.com/",
+  "working_url_api_health_status": 200,
+  "working_url_api_datasets_status": 200,
+  "working_url_anonymous_browser_ready": true,
+  "vercel_static_assets_failed_with": "net::ERR_BLOCKED_BY_ORB",
+  "changes": [
+    "Explicit root redirect to canonical Render URL",
+    "Per-attempt 20 second timeout and at most 4 attempts",
+    "Manual reconnect cancels obsolete request",
+    "Vietnamese failure message and retry button"
+  ],
+  "local_browser_tests": [
+    "PASS: hanging requests terminate after four attempts; run stays disabled",
+    "PASS: manual retry recovers without page reload",
+    "PASS: canceled request cannot overwrite ready state"
+  ],
+  "regression_source": "web_app/tests/connection_recovery.mjs",
+  "public_deployment_verification": "pending"
+}

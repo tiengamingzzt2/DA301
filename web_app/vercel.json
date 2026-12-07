@@ -3,6 +3,11 @@
   "framework": "nextjs",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://da301-tuoi-moi-ngay.onrender.com/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "destination": "https://da301-tuoi-moi-ngay.onrender.com/:path*",
       "permanent": false

@@ -59,10 +59,52 @@ export type Catalog = {
   upload_max_bytes: number;
 };
 
-export async function catalog(signal: AbortSignal): Promise<Catalog> {
-  const response = await fetch(`${API_BASE}/api/datasets`, { cache: "no-store", signal });
-  if (!response.ok) throw new Error("Không kết nối được Agent.");
-  return response.json();
+export async function catalog(signal: AbortSignal, onAttempt?: (attempt: number) => void): Promise<Catalog> {
+  let failure = new Error("Chưa kết nối được máy chủ xử lý. Hãy thử kết nối lại.");
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    if (signal.aborted) throw new DOMException("Đã hủy kết nối", "AbortError");
+    onAttempt?.(attempt);
+    const request = new AbortController();
+    const cancel = () => request.abort();
+    signal.addEventListener("abort", cancel, { once: true });
+    const timeout = window.setTimeout(() => request.abort(), 20_000);
+    try {
+      const response = await fetch(`${API_BASE}/api/datasets`, { cache: "no-store", signal: request.signal });
+      if (!response.ok) throw new Error("Máy chủ chưa sẵn sàng. Hãy thử kết nối lại.");
+      const data = await response.json();
+      if (!Array.isArray(data?.datasets) || !data.datasets.length ||
+          typeof data.upload_max_bytes !== "number" || data.upload_max_bytes <= 0) {
+        throw new Error("Máy chủ chưa trả được danh mục dữ liệu. Hãy thử kết nối lại.");
+      }
+      return data;
+    } catch (error) {
+      if (signal.aborted) throw new DOMException("Đã hủy kết nối", "AbortError");
+      failure = error instanceof DOMException && error.name === "AbortError"
+        ? new Error("Máy chủ phản hồi quá lâu. Bấm Thử kết nối lại để kiểm tra lại.")
+        : error instanceof TypeError ? new Error("Không liên lạc được máy chủ. Kiểm tra đường truyền rồi bấm Thử kết nối lại.")
+        : error instanceof SyntaxError ? new Error("Máy chủ chưa trả được danh mục dữ liệu. Hãy thử kết nối lại.")
+        : error instanceof Error ? error : failure;
+    } finally {
+      window.clearTimeout(timeout);
+      signal.removeEventListener("abort", cancel);
+    }
+    if (attempt < 4) {
+      await new Promise<void>((resolve, reject) => {
+        const stop = () => {
+          window.clearTimeout(pause);
+          signal.removeEventListener("abort", stop);
+          reject(new DOMException("Đã hủy kết nối", "AbortError"));
+        };
+        const pause = window.setTimeout(() => {
+          signal.removeEventListener("abort", stop);
+          resolve();
+        }, 1500);
+        signal.addEventListener("abort", stop, { once: true });
+        if (signal.aborted) stop();
+      });
+    }
+  }
+  throw failure;
 }
 
 export async function streamAgent(
