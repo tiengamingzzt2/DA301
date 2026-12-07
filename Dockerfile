@@ -16,7 +16,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     MPLCONFIGDIR=/tmp/da301-matplotlib \
     OPENBLAS_NUM_THREADS=1 \
     OMP_NUM_THREADS=1 \
-    DA301_STATIC_DIR=/opt/da301/web_app/out
+    DA301_STATIC_DIR=/opt/da301/web_app/out \
+    DA301_ALLOWED_ORIGINS=https://da301-nbvt.vercel.app,https://da301-three.vercel.app
 
 WORKDIR /opt/da301
 COPY web_app/requirements.txt /tmp/da301-requirements.txt

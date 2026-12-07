@@ -3,17 +3,5 @@
   "framework": null,
   "installCommand": "cd web_app && corepack pnpm install --frozen-lockfile",
   "buildCommand": "cd web_app && DA301_STATIC_EXPORT=0 DA301_FRONTEND_EXPORT=1 corepack pnpm build",
-  "outputDirectory": "web_app/out",
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "https://da301-tuoi-moi-ngay.onrender.com/",
-      "permanent": false
-    },
-    {
-      "source": "/:path*",
-      "destination": "https://da301-tuoi-moi-ngay.onrender.com/:path*",
-      "permanent": false
-    }
-  ]
+  "outputDirectory": "web_app/out"
 }
