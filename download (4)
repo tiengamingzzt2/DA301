@@ -1,0 +1,9 @@
+.venv/
+.work-revision/
+__pycache__/
+.pytest_cache/
+*.pyc
+web_app/node_modules/
+web_app/.next/
+web_app/.env.local
+outputs/staging/

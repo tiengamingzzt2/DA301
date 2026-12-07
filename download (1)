@@ -1,0 +1,5 @@
+/api/
+/assets/
+/requirements.txt
+/__pycache__/
+/tests/
