@@ -43,7 +43,7 @@ URL Render nêu trên đã được triển khai và kiểm thử thực tế. P
 
 ## Cách B — Vercel cho giao diện, máy chủ Python riêng
 
-Đây là cấu hình thay thế. Khi dùng cách B, bỏ mảng `redirects` trong `vercel.json` trước khi build để Vercel phục vụ giao diện trực tiếp.
+Đây là cấu hình thay thế. Khi dùng cách B, bỏ mảng `redirects` trong cấu hình Vercel đang dùng (`vercel.json` ở gốc hoặc `web_app/vercel.json`) trước khi build để Vercel phục vụ giao diện trực tiếp. Bản hiện hành có chuyển hướng tại cả hai vị trí, phù hợp cả hai lựa chọn Root Directory.
 
 Với cấu hình `vercel.json` ở gốc repository, đặt **Root Directory = `.`**. Vercel chạy cài đặt và build trong `web_app`, rồi phục vụ `web_app/out`. Cấu hình này sửa trường hợp Vercel phục vụ thư mục gốc không có trang index, dẫn đến 404.
 

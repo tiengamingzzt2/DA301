@@ -1,4 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://da301-tuoi-moi-ngay.onrender.com/:path*",
+      "permanent": false
+    }
+  ]
 }
