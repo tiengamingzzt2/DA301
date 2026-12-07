@@ -1,0 +1,14 @@
+{
+  "checked_date": "2026-12-07",
+  "reported_url": "https://da301-nbvt.vercel.app/",
+  "reproduced": true,
+  "api_run_http_status": 200,
+  "api_event_kind": "error",
+  "api_message": "Agent đang xử lý một lượt khác. Hãy thử lại sau khi lượt đó kết thúc.",
+  "cause": "A single analysis worker is occupied by another active run or pending human review.",
+  "ui_change": "Persistent explanatory error beside run button, plus visible processing/review status.",
+  "local_browser_test": "PASS: busy message beside controls, explicit next action, button usable, no fake results, no page errors",
+  "backend_concurrency_policy_unchanged": true,
+  "limitation": "The active run must complete, be canceled from its own tab, or expire. This change does not cancel another user's session.",
+  "online_ui_verification": "pending"
+}

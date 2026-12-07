@@ -1,0 +1,32 @@
+{
+  "checked_date": "2026-12-07",
+  "public_url": "https://da301-nbvt.vercel.app/",
+  "url_unchanged_through_run": true,
+  "public_unauthenticated": true,
+  "requires_login": false,
+  "requires_ai_key": false,
+  "requires_local_machine": false,
+  "frontend": "Vercel",
+  "backend_url": "https://da301-tuoi-moi-ngay.onrender.com",
+  "runtime_commit": "8b286453ca4a3857d6627b6b9c720f98a5448040",
+  "render_deploy_id": "dep-dcb5niivcj2c73c5k3f0",
+  "vercel_deployment_id": "dpl_EsWmo5cx3LRhjdR5ntwC4br3wiFp",
+  "vercel_domain_verified": true,
+  "vercel_project_id": "prj_C3ZFIA0o4mOAFpv5PD3lQw8CW3Ku",
+  "cors_origins": [
+    "https://da301-nbvt.vercel.app",
+    "https://da301-three.vercel.app"
+  ],
+  "human_approval_stages_tested": 4,
+  "test_reviewer_is_automated": true,
+  "six_kpi_interpretations": true,
+  "chart_previews_loaded": true,
+  "mobile_width_px": 390,
+  "no_horizontal_overflow": true,
+  "browser_page_errors": [],
+  "download_only_after_final_approval": true,
+  "download_files": 47,
+  "download_csv_files": 26,
+  "download_manifest_verified": true,
+  "zip_sha256": "003ad0ca6ddfae2d66c1d590fe1af77b8ef680b7d96b55eef629dd36481cca75"
+}

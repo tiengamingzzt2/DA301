@@ -72,6 +72,7 @@ export default function WebAgent() {
   const [testEvents, setTestEvents] = useState<LogItem[]>([]);
   const [checks, setChecks] = useState<Partial<Record<CheckName, Check>>>({});
   const [notice, setNotice] = useState("");
+  const [runError, setRunError] = useState("");
   const [benchmark, setBenchmark] = useState<Benchmark>(defaultBenchmark);
   const [review, setReview] = useState<ReviewEvent | null>(null);
   const [token, setToken] = useState("");
@@ -132,6 +133,7 @@ export default function WebAgent() {
     controller.current = request;
     setActive(job);
     setNotice("");
+    if (job === "run") setRunError("");
     const setLog = job === "run" ? setRunEvents : setTestEvents;
     setLog([]);
     if (job === "run") { setReview(null); setToken(""); setReviews([]); }
@@ -165,13 +167,20 @@ export default function WebAgent() {
           setService("ready");
         } else {
           setLog((previous) => [...previous, event]);
-          if (event.kind === "error") setNotice(event.message);
+          if (event.kind === "error") {
+            const message = event.message.includes("đang xử lý một lượt khác")
+              ? "Máy chủ đang có một phiên khác chạy hoặc chờ duyệt. Mở tab của phiên đó để duyệt tiếp hoặc bấm Hủy phiên, rồi chạy lại tại đây. Nếu tab đó đã đóng, phiên chờ sẽ tự hết hạn sau tối đa 15 phút."
+              : event.message;
+            setNotice(message);
+            if (job === "run") setRunError(message);
+          }
         }
       }, request.signal, form);
     } catch (error) {
       if (!request.signal.aborted) {
         const message = error instanceof TypeError ? "Mất kết nối với máy chủ xử lý. Kiểm tra lại kết nối rồi chạy lại; kết quả thành công trước đó vẫn được giữ." : error instanceof Error ? error.message : "Không thể kết nối với Agent.";
         setNotice(message);
+        if (job === "run") setRunError(message);
         setLog((previous) => [...previous, { kind: "error", message }]);
         if (error instanceof TypeError) setService("offline");
       }
@@ -270,6 +279,8 @@ export default function WebAgent() {
             </button>
             {active === "run" && <button className="secondary" onClick={() => { controller.current?.abort(); setActive(null); setReview(null); setNotice("Đã hủy phiên. Thay cấu hình hoặc nguồn rồi chạy lại."); setRunEvents(previous => [...previous, { kind: "error", message: "Người dùng hủy phiên." }]); }}>Hủy phiên</button>}
           </div>
+          {runError && <div className="notice mt-3" role="alert" aria-label="Lỗi lượt chạy"><CircleAlert size={19} aria-hidden /><span><b>Lượt chạy chưa hoàn tất.</b> {runError} {result ? "Kết quả thành công trước đó vẫn được giữ." : "Chưa có kết quả mới để tải."}</span></div>}
+          {active === "run" && <p className="mt-3 text-sm" role="status">{review ? `Phiên đang chờ bạn duyệt bước ${review.stage}/4 ở bảng duyệt bên dưới.` : "Agent đang xử lý. Tiến trình và nhật ký sẽ cập nhật; mỗi giai đoạn hoàn tất sẽ dừng để bạn duyệt."}</p>}
           {service === "checking" && <p className="mt-3 text-xs text-slate-500">Đang kết nối máy chủ xử lý, vui lòng chờ trước khi chạy.</p>}
         </section>
 

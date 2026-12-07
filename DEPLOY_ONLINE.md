@@ -1,6 +1,6 @@
 # Triển khai online — cấu trúc đã sắp xếp lại
 
-**Bản công khai đã kiểm thử ngày 07/12/2026:** https://da301-tuoi-moi-ngay.onrender.com/ . Không cần đăng nhập hoặc key AI. Bốn bước duyệt, biểu đồ, sáu KPI và gói 47 tệp đã được kiểm tra qua HTTPS; bằng chứng tại `outputs/logs/render_public_demo.json`. Đã kiểm thử chuyển hướng chính xác từ `da301-three.vercel.app` sang Render. Cần quy tắc riêng cho `/` để tránh trang HTML Vercel tải tệp JavaScript khác bản trên Render. `da301-nbvt.vercel.app` vẫn bị Vercel Authentication bảo vệ, nên dùng URL Render để chạy và nộp bài.
+**URL chính thức:** https://da301-nbvt.vercel.app/ . Giao diện chạy trực tiếp trên Vercel, không đổi URL khi phân tích. Python chạy ở https://da301-tuoi-moi-ngay.onrender.com/ . Không cần đăng nhập hoặc key AI. Bằng chứng kiểm thử tại `outputs/logs/vercel_exact_domain.json`.
 
 Mã chạy nằm trong các thư mục được giữ nguyên cấu trúc. Không kéo từng tệp con ra thư mục gốc khi tải lên GitHub.
 
@@ -41,19 +41,18 @@ Chỉ chạy một process Uvicorn vì phiên chờ duyệt nằm trong RAM. M�
 
 URL Render nêu trên đã được triển khai và kiểm thử thực tế. Phiên duyệt trong bằng chứng là kiểm thử tự động, không phải phê duyệt chuyên môn của nhóm.
 
-## Cách B — Vercel cho giao diện, máy chủ Python riêng
+## Cách B — cấu hình đang dùng: Vercel cho giao diện, Render cho Python
 
-Đây là cấu hình thay thế. Khi dùng cách B, bỏ mảng `redirects` trong cấu hình Vercel đang dùng (`vercel.json` ở gốc hoặc `web_app/vercel.json`) trước khi build để Vercel phục vụ giao diện trực tiếp. Bản hiện hành có chuyển hướng tại cả hai vị trí, phù hợp cả hai lựa chọn Root Directory.
+1. Dự án Vercel `da301` dùng repository `tiengamingzzt2/DA301`, nhánh `main`. Với `vercel.json` ở gốc, đặt Root Directory là `.`; build trong `web_app` và phục vụ `web_app/out`.
+2. Trong Vercel Project → Domains, `da301-nbvt.vercel.app` phải là domain của dự án ở Production, không chỉ là alias tự sinh. Domain đã được gắn và xác minh; không cần tắt bảo vệ của các URL Preview khác.
+3. `web_app/next.config.mjs` nhận biết `VERCEL=1` và build giao diện với `NEXT_PUBLIC_API_URL=https://da301-tuoi-moi-ngay.onrender.com`. Cấu hình này tránh dùng nhầm localhost hoặc tunnel cũ. Không có chuyển hướng giao diện sang Render.
+4. Docker đặt `DA301_ALLOWED_ORIGINS=https://da301-nbvt.vercel.app,https://da301-three.vercel.app`. Đây là danh sách chính xác để trình duyệt gọi dữ liệu, chạy SSE và gửi quyết định duyệt JSON. Các origin khác không được cấp CORS.
+5. Nếu sửa API/Docker, cần deploy lại Render. Dịch vụ tạo từ URL Git công khai hiện dùng Manual Deploy → Deploy latest commit. Nếu sửa giao diện, GitHub sẽ kích hoạt bản build Vercel mới; đợi Ready trước khi kiểm thử.
+6. Kiểm thử bằng trình duyệt chưa đăng nhập: URL giữ nguyên Vercel, API sẵn sàng, chạy bộ chuẩn, duyệt đủ bốn giai đoạn, tải ZIP và xác minh danh mục SHA-256.
 
-Với cấu hình `vercel.json` ở gốc repository, đặt **Root Directory = `.`**. Vercel chạy cài đặt và build trong `web_app`, rồi phục vụ `web_app/out`. Cấu hình này sửa trường hợp Vercel phục vụ thư mục gốc không có trang index, dẫn đến 404.
+Nếu dùng Root Directory `web_app`, dùng `web_app/vercel.json` và framework Next.js. Không trộn các override install/build/output của cấu hình gốc. Cả hai cấu hình hiện không có `redirects`.
 
-Trước khi build, đặt `NEXT_PUBLIC_API_URL` thành URL HTTPS của backend Python đã hoạt động, ví dụ URL dịch vụ Render. Phải deploy lại frontend sau khi đổi biến môi trường. Nếu chưa có backend, giao diện có thể mở nhưng sẽ báo API chưa kết nối và chưa chạy được phân tích.
-
-Trong Vercel, mở **Project → Settings → Environment Variables**, đặt `NEXT_PUBLIC_API_URL` bằng URL dịch vụ Python thực tế, rồi **Redeploy**. `vercel.json` không ghi đè biến này bằng địa chỉ tunnel. Không dùng địa chỉ localhost.run đã hết hạn. Nếu dùng URL Render cho cả Web và API theo cách A thì không cần cấu hình Vercel.
-
-Nếu giữ cách triển khai Next.js trực tiếp từ **Root Directory = `web_app`**, dùng `web_app/vercel.json` với framework Next.js và không bật biến xuất tĩnh; lúc này bỏ các override build/output từ cách Root Directory gốc. Không trộn hai cấu hình thư mục.
-
-Trên backend tách riêng, đặt `DA301_ALLOWED_ORIGINS` bằng origin Vercel chính xác. Không dùng `127.0.0.1` hoặc `localhost` làm API URL cho bản online.
+Docker vẫn build giao diện dự phòng trên Render bằng `DA301_STATIC_EXPORT=1`, ép API cùng origin. URL nộp bài và sử dụng chính là URL Vercel ở trên.
 
 ## Xác minh và dữ liệu
 

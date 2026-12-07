@@ -1,16 +1,16 @@
 # DA301 Đề 07 · Tươi Mỗi Ngày
 
-**Cấu trúc GitHub và triển khai:** xem [hướng dẫn online hiện hành](DEPLOY_ONLINE.md). Docker hiện chạy Web và API chung một dịch vụ; cấu hình Vercel ở thư mục gốc build giao diện từ `web_app`. Giữ nguyên các thư mục khi đẩy mã.
+**Cấu trúc GitHub và triển khai:** xem [hướng dẫn online hiện hành](DEPLOY_ONLINE.md). Bản chính dùng Vercel cho giao diện và Render cho API; Docker còn phục vụ một giao diện dự phòng trên Render. Cấu hình Vercel ở thư mục gốc build giao diện từ `web_app`. Giữ nguyên các thư mục khi đẩy mã.
 
 [Triển khai toàn bộ Web và máy chủ Python lên Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Ftiengamingzzt2%2FDA301). Cấu hình `render.yaml` dùng gói Free, chạy giao diện và API cùng URL, không yêu cầu người dùng đăng nhập. Chủ dự án cần đăng nhập Render để tạo dịch vụ lần đầu.
 
 Data Analytics Agent phân tích hiệu quả bán hàng và rủi ro hạn sử dụng. Bài làm trả lời cửa hàng và nhóm hàng nào đóng góp vào biến động lợi nhuận gộp giữa Q3–Q4/2025 và giao dịch cận hạn có đặc điểm gì. Dữ liệu bán hàng trong đề là giả lập, đơn vị tiền là VNĐ. [Đề bài gốc](https://docs.google.com/document/d/1uqHFUOWb8hsozHm5QSb625zgVUrZbTrX/edit)
 
-**URL Agent trực tuyến:** https://da301-tuoi-moi-ngay.onrender.com/ — Web và API cùng máy chủ, không cần đăng nhập hoặc key AI. Địa chỉ sử dụng và nộp bài là URL Render ở trên. Link `da301-three.vercel.app` đã kiểm thử chuyển sang Render từ trang chủ. Link `da301-nbvt.vercel.app` còn yêu cầu tài khoản Vercel, không dùng làm URL nộp. Bản sửa kết nối có thời gian chờ giới hạn và nút thử lại; bằng chứng tại `outputs/logs/connection_recovery.json`. Không phụ thuộc máy local hoặc tunnel.
+**URL Agent trực tuyến và nộp bài:** https://da301-nbvt.vercel.app/ — giao diện chạy trên Vercel, API Python trên Render. Khi chạy, thanh địa chỉ giữ nguyên URL Vercel; không cần đăng nhập, key AI hoặc bật máy local. Hai tên miền Vercel của dự án được API cho phép qua CORS. [Bằng chứng URL chính thức](outputs/logs/vercel_exact_domain.json).
 
 **Rà soát mới nhất, 07/12/2026:** 40/40 test đạt. Phiên HTTPS công khai đã chạy đủ bốn bước duyệt, kiểm tra biểu đồ và sáu KPI, màn hình 390 px, tải 47 tệp và đối chiếu SHA-256. [Bằng chứng triển khai online](outputs/logs/render_public_demo.json). Các báo cáo và log trước đó được giữ nguyên theo từng lần kiểm thử.
 
-**Trạng thái nghiệm thu:** Web Agent đã kiểm thử toàn luồng trên Render qua trình duyệt chưa đăng nhập. Biên bản phiên mẫu ghi rõ người duyệt là kiểm thử tự động, không thay thế duyệt chuyên môn của nhóm. Gói Free có thể cần khoảng một phút khởi động lại sau khi ngủ; phiên duyệt nằm trong RAM nên phải chạy lại nếu máy chủ khởi động lại. [Hướng dẫn triển khai](DEPLOY_ONLINE.md) · [Giới hạn gói Free](https://render.com/docs/free).
+**Trạng thái nghiệm thu:** Web Agent đã kiểm thử toàn luồng trên URL Vercel chính thức qua trình duyệt chưa đăng nhập. Biên bản phiên mẫu ghi rõ người duyệt là kiểm thử tự động, không thay thế duyệt chuyên môn của nhóm. Gói Free có thể cần khoảng một phút khởi động lại sau khi ngủ; phiên duyệt nằm trong RAM nên phải chạy lại nếu máy chủ khởi động lại. [Hướng dẫn triển khai](DEPLOY_ONLINE.md) · [Giới hạn gói Free](https://render.com/docs/free).
 
 Mở [Thông tin truy cập và danh sách bàn giao](THONG_TIN_TRUY_CAP.md) để xem trạng thái URL và các tệp tương ứng với ba nhóm sản phẩm của đề.
 
