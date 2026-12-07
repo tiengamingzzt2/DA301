@@ -10,5 +10,8 @@
   "local_browser_test": "PASS: busy message beside controls, explicit next action, button usable, no fake results, no page errors",
   "backend_concurrency_policy_unchanged": true,
   "limitation": "The active run must complete, be canceled from its own tab, or expire. This change does not cancel another user's session.",
-  "online_ui_verification": "pending"
+  "online_ui_verification": "PASS: deployed busy-event UI tested beside run controls on requested Vercel URL",
+  "runtime_commit": "d92e28c28579328cd482c63099a1043338816967",
+  "deployment_build_state": "success",
+  "verification_does_not_claim_active_worker_was_canceled": true
 }
