@@ -19,6 +19,7 @@ if repo not in sys.path:
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 
 from web_app.api.runs import (
     MAX_CSV_BYTES, PACKAGED_SOURCE, run_analysis, run_missing_check, run_replay_check,
@@ -169,3 +170,9 @@ def check_replay():
 @app.post("/api/checks/missing-column")
 def check_missing_column():
     return sse(run_missing_check)
+
+
+# Register after API routes: public assets never replace analysis or review endpoints.
+static_directory = os.environ.get("DA301_STATIC_DIR")
+if static_directory:
+    app.mount("/", StaticFiles(directory=static_directory, html=True), name="web")

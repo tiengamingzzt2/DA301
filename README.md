@@ -1,5 +1,7 @@
 # DA301 Đề 07 · Tươi Mỗi Ngày
 
+**Cấu trúc GitHub và triển khai:** xem [hướng dẫn online hiện hành](DEPLOY_ONLINE.md). Docker hiện chạy Web và API chung một dịch vụ; cấu hình Vercel ở thư mục gốc build giao diện từ `web_app`. Giữ nguyên các thư mục khi đẩy mã.
+
 Data Analytics Agent phân tích hiệu quả bán hàng và rủi ro hạn sử dụng. Bài làm trả lời cửa hàng và nhóm hàng nào đóng góp vào biến động lợi nhuận gộp giữa Q3–Q4/2025 và giao dịch cận hạn có đặc điểm gì. Dữ liệu bán hàng trong đề là giả lập, đơn vị tiền là VNĐ. [Đề bài gốc](https://docs.google.com/document/d/1uqHFUOWb8hsozHm5QSb625zgVUrZbTrX/edit)
 
 **URL Agent trực tuyến** `[DÁN_URL_VERCEL_TẠI_ĐÂY]`

@@ -1,0 +1,3 @@
+PASS real UI: technical PASS waits for a reviewer, config locked, name required, no final downloads
+PASS real UI: 4 approvals, chart insights, 6 KPI interpretations, 390px layout, ZIP only after final approval
+PASS single origin: static UI, API, 4 approvals, results and downloads

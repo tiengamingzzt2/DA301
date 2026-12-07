@@ -1,0 +1,15 @@
+.git
+.venv
+.work-revision
+**/__pycache__
+**/.pytest_cache
+web_app/node_modules
+web_app/.next
+web_app/.next-static
+web_app/out
+web_app/.env.local
+outputs
+Du_lieu
+HO_SO_NOP_DA301_DE07
+*.zip
+!web_app/assets/de07.zip

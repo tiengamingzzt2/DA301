@@ -110,3 +110,7 @@ TEST001,2025-01-01
 ## 8. Vận hành điểm duyệt
 
 Chạy backend một process/worker: trạng thái chờ duyệt nằm trong RAM của process, tối đa 15 phút mỗi điểm. Một phiên chiếm worker xử lý kể cả khi chờ duyệt. Đóng tab/hủy yêu cầu sẽ hủy phiên; khởi động lại backend mất phiên đang chờ. Tải ZIP hoặc biên bản trước khi tải lại trang. Khi triển khai nhiều replica cần bổ sung kho phiên chung và hàng đợi; cấu hình hiện tại dành cho localhost hoặc một backend process. Backend phải cho phép kết nối SSE đủ lâu; đường truyền/proxy tự ngắt sẽ yêu cầu chạy lại. Không có API AI/LLM; diễn giải dựa trên bảng số liệu và quy tắc Python. Tên người duyệt chưa xác thực.
+# Cập nhật cấu hình một dịch vụ
+
+Dockerfile hiện build cả giao diện tĩnh và API Python trên cùng một URL. Xem [DEPLOY_ONLINE.md](DEPLOY_ONLINE.md) cho cách triển khai hiện hành và cấu hình Vercel ở thư mục gốc. Phần hướng dẫn tách Vercel/Render bên dưới vẫn áp dụng khi dùng hai dịch vụ.
+

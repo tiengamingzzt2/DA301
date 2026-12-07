@@ -1,2 +1,0 @@
-﻿method,rho,p_value,p_display,N_valid,N_excluded,pearson_r,pearson_p,shelf_skew,discount_skew,shelf_kurtosis,discount_kurtosis,day_median_increases,day_median_decreases,day_median_unchanged,discount_unique,shelf_unique
-Spearman,-0.5554958669899067,0.0,< 10⁻³⁰⁰,39834,0,-0.5999846846685706,0.0,0.0008600687903621462,0.7349364762538264,-1.2063404411297818,-0.21377952026143543,0,1,13,24,15

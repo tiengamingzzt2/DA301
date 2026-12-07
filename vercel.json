@@ -1,4 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": null,
+  "installCommand": "cd web_app && corepack pnpm install --frozen-lockfile",
+  "buildCommand": "cd web_app && DA301_FRONTEND_EXPORT=1 corepack pnpm build",
+  "outputDirectory": "web_app/out"
 }

@@ -1,11 +1,11 @@
 services:
   - type: web
-    name: da301-tuoi-moi-ngay-api
+    name: da301-tuoi-moi-ngay
     runtime: docker
     plan: free
     dockerContext: .
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
-      - key: DA301_ALLOWED_ORIGINS
-        sync: false
+      - key: WEB_CONCURRENCY
+        value: "1"

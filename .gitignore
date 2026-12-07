@@ -1,0 +1,13 @@
+.venv/
+.work-revision/
+__pycache__/
+.pytest_cache/
+*.pyc
+web_app/node_modules/
+web_app/.next/
+web_app/.next-static/
+web_app/out/
+web_app/.env.local
+outputs/staging/
+HO_SO_NOP_DA301_DE07/
+DA301_De07_*.zip
