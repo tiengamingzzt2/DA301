@@ -1,0 +1,6 @@
+PASS browser: real pipeline, four gates, 43 downloadable artifacts
+PASS browser: EDA, all eight statistic explanations
+PASS browser: channel contributions, ZIP, monthly KPI CSV and HTML download
+PASS browser: 390px mobile layout without document overflow
+PASS browser: replay, missing-column check and retained previous result
+PASS browser: standalone HTML, embedded images and zero page errors

@@ -1,0 +1,4 @@
+PASS original inputs: all 9 CSV checks and all 12 packaged source files unchanged
+PASS browser ZIP: 47 files, 26 CSV, all hashes and sizes match
+PASS slides: three names and 15 chart/workbook parts preserved
+PASS complete handoff ZIP: 152 files, 10,192,521 bytes, all contents verified

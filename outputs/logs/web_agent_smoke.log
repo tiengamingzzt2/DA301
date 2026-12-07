@@ -1,0 +1,15 @@
+Next.js 16.5.0 production build: PASS (Webpack, TypeScript)
+pnpm 10.32.1 clean frozen-lockfile install: PASS
+CPython 3.12 Linux x86_64 Python dependencies: 303,123,137 bytes uncompressed
+Backend payload (dependencies and application files): 304,589,748 bytes uncompressed
+Deployment configuration selected: Vercel frontend + Render Docker backend
+
+PASS GET health, datasets, OpenAPI, Swagger UI and allowed CORS origin
+PASS standard 4 skills / 4 gates / 19 artifacts / 2,988,584 SSE bytes
+PASS historical CSV upload changed calculated revenue by 328 VND
+PASS uploaded replay isolated / 1,000 additions / 3,031,882 SSE bytes
+PASS missing-column CSV upload stopped at Gate 1 without results
+PASS live replay and missing-column rollback checks (9 identical hashes)
+PASS file type, missing file, and size validation
+
+PASS Chrome production UI: live gates, 4 interactive EDA plots, tooltip, KPI, exact CSV and ZIP download, both checks, rejected upload and retained result, responsive mobile.

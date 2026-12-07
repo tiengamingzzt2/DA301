@@ -1,0 +1,7 @@
+PASS GET health, datasets, OpenAPI, Swagger UI and allowed CORS origin
+PASS standard 4 skills / 4 gates / 43 artifacts / 6,636,835 SSE bytes
+PASS historical CSV upload changed calculated revenue by 328 VND
+PASS uploaded replay isolated / 1,000 additions / 6,680,203 SSE bytes
+PASS missing-column CSV upload stopped at Gate 1 without results
+PASS live replay and missing-column rollback checks (9 identical hashes)
+PASS file type, missing file, and size validation
