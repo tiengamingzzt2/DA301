@@ -192,7 +192,7 @@ export default function WebAgent() {
       if (state.status === "RUNNING") skillStates.set(id, { status: "STOP" });
     }
   }
-  const apiStatus = service === "ready" ? "API sẵn sàng" : service === "offline" ? "API chưa kết nối" : "Đang kết nối API";
+  const apiStatus = service === "ready" ? "API sẵn sàng" : service === "offline" ? "Máy chủ chưa kết nối" : "Đang kết nối máy chủ";
   const resultStatus = active === "run" ? review ? "Chờ con người duyệt" : "Đang chạy" : stopped ? "Lượt gần nhất dừng" : result ? "Hoàn tất · đã duyệt" : "Chờ chạy";
   const replayCheck = checks.replay?.check === "replay" ? checks.replay : undefined;
   const missingCheck = checks["missing-column"]?.check === "missing-column" ? checks["missing-column"] : undefined;

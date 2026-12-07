@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import sys
+import zlib
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
@@ -41,7 +42,20 @@ logger = logging.getLogger("da301.web")
 Mode = Literal["standard", "replace-a", "replace-b", "replay"]
 
 
-def sse(work, review=None):
+def gzip_allowed(value):
+    for item in value.lower().split(","):
+        name, *options = item.strip().split(";")
+        if name != "gzip":
+            continue
+        try:
+            quality = next((float(p.strip()[2:]) for p in options if p.strip().startswith("q=")), 1)
+        except ValueError:
+            return False
+        return quality > 0
+    return False
+
+
+def sse(work, review=None, *, compress=False):
     async def stream():
         loop = asyncio.get_running_loop()
         messages = asyncio.Queue()
@@ -96,8 +110,24 @@ def sse(work, review=None):
             if review:
                 review.close()
 
-    return StreamingResponse(stream(), media_type="text/event-stream",
-                             headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no"})
+    async def encoded():
+        source = stream()
+        encoder = zlib.compressobj(wbits=16 + zlib.MAX_WBITS) if compress else None
+        try:
+            async for chunk in source:
+                # Flush every event so human checkpoints arrive while the connection stays open.
+                yield encoder.compress(chunk) + encoder.flush(zlib.Z_SYNC_FLUSH) if encoder else chunk
+            if encoder:
+                yield encoder.flush(zlib.Z_FINISH)
+        finally:
+            await source.aclose()
+            if review:
+                review.close()
+
+    headers = {"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no", "Vary": "Accept-Encoding"}
+    if compress:
+        headers["Content-Encoding"] = "gzip"
+    return StreamingResponse(encoded(), media_type="text/event-stream", headers=headers)
 
 
 @app.get("/api/health")
@@ -146,7 +176,8 @@ async def run(
     review = ReviewSession()
     with registry_lock:
         sessions[review.token] = review
-    return sse(lambda emit: run_analysis(mode, contents, label, emit, review, config), review)
+    return sse(lambda emit: run_analysis(mode, contents, label, emit, review, config), review,
+               compress=gzip_allowed(request.headers.get("accept-encoding", "")))
 
 
 @app.post("/api/reviews/{token}")
@@ -163,13 +194,13 @@ def decide(token: str, answer: Decision):
 
 
 @app.post("/api/checks/replay")
-def check_replay():
-    return sse(run_replay_check)
+def check_replay(request: Request):
+    return sse(run_replay_check, compress=gzip_allowed(request.headers.get("accept-encoding", "")))
 
 
 @app.post("/api/checks/missing-column")
-def check_missing_column():
-    return sse(run_missing_check)
+def check_missing_column(request: Request):
+    return sse(run_missing_check, compress=gzip_allowed(request.headers.get("accept-encoding", "")))
 
 
 # Register after API routes: public assets never replace analysis or review endpoints.

@@ -4,11 +4,13 @@ import base64
 import csv
 import gzip
 import hashlib
+from io import BytesIO
 import json
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
+from PIL import Image
 
 from agent_core.common import require
 from agent_core.pipeline import PACKAGED_SOURCE, PREP, pipeline, source_directory
@@ -65,6 +67,16 @@ def csv_rows(path):
 
 def json_file(path):
     return json.loads(path.read_text(encoding="utf-8"), parse_constant=lambda _: None)
+
+
+def chart_preview(path):
+    """Only the review thumbnail is reduced; downloadable PNG evidence stays untouched."""
+    with Image.open(path) as original:
+        thumbnail = original.convert("RGB")
+        thumbnail.thumbnail((1000, 700), Image.Resampling.LANCZOS)
+        content = BytesIO()
+        thumbnail.save(content, format="JPEG", quality=82, optimize=True)
+    return "data:image/jpeg;base64," + base64.b64encode(content.getvalue()).decode("ascii")
 
 
 def artifacts(output, files):
@@ -183,7 +195,7 @@ def run_analysis(mode, contents, label, emit, review, config: Benchmark):
             charts = []
             for path in sorted((stage / "charts").glob("*.png")):
                 if (number == 2 and path.name[:2] in ("01", "02", "03", "04")) or (number == 4 and path.name[:2] in ("05", "06")):
-                    charts.append({"name": path.name, "src": "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()})
+                    charts.append({"name": path.name, "src": chart_preview(path)})
             preview = {"title": {1: "Duyệt dữ liệu sạch", 2: "Duyệt EDA và giả thuyết", 3: "Duyệt KPI và mốc so sánh", 4: "Duyệt báo cáo và công bố"}[number],
                        "tables": [{"name": name, "total_rows": len(csv_rows(data / f"{name}.csv")), "rows": csv_rows(data / f"{name}.csv")[:50]} for name in names],
                        "summary": json_file(data / "task2_controls.json") if number == 1 else None,

@@ -2,9 +2,11 @@
 
 **Cấu trúc GitHub và triển khai:** xem [hướng dẫn online hiện hành](DEPLOY_ONLINE.md). Docker hiện chạy Web và API chung một dịch vụ; cấu hình Vercel ở thư mục gốc build giao diện từ `web_app`. Giữ nguyên các thư mục khi đẩy mã.
 
+[Triển khai toàn bộ Web và máy chủ Python lên Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Ftiengamingzzt2%2FDA301). Cấu hình `render.yaml` dùng gói Free, chạy giao diện và API cùng URL, không yêu cầu người dùng đăng nhập. Chủ dự án cần đăng nhập Render để tạo dịch vụ lần đầu.
+
 Data Analytics Agent phân tích hiệu quả bán hàng và rủi ro hạn sử dụng. Bài làm trả lời cửa hàng và nhóm hàng nào đóng góp vào biến động lợi nhuận gộp giữa Q3–Q4/2025 và giao dịch cận hạn có đặc điểm gì. Dữ liệu bán hàng trong đề là giả lập, đơn vị tiền là VNĐ. [Đề bài gốc](https://docs.google.com/document/d/1uqHFUOWb8hsozHm5QSb625zgVUrZbTrX/edit)
 
-**URL Agent trực tuyến** `[DÁN_URL_VERCEL_TẠI_ĐÂY]`
+**Trạng thái online:** [giao diện Vercel](https://da301-three.vercel.app/) đã mở công khai; máy chủ Python còn chờ triển khai. Đường kết nối localhost.run thử nghiệm đã ngắt, không dùng làm URL nộp bài. Chỉ xác nhận URL Agent hoàn chỉnh sau khi chạy đủ bốn bước duyệt và tải kết quả qua Internet.
 
 **Rà soát mới nhất, 07/12/2026:** 32/32 test đạt; đã kiểm tra trải nghiệm người mới và đối chiếu từng yêu cầu của đề. [Kết quả rà soát trước đó](outputs/reports/FINAL_REVIEW.md) và [nghiệm thu quy trình duyệt mới](outputs/reports/HUMAN_REVIEW_VALIDATION.md). URL công khai vẫn chờ nghiệm thu riêng.
 

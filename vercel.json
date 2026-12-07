@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "cd web_app && corepack pnpm install --frozen-lockfile",
-  "buildCommand": "cd web_app && DA301_STATIC_EXPORT=0 DA301_FRONTEND_EXPORT=1 NEXT_PUBLIC_API_URL=https://2bb2eb4972f641.app.lhr.life corepack pnpm build",
+  "buildCommand": "cd web_app && DA301_STATIC_EXPORT=0 DA301_FRONTEND_EXPORT=1 corepack pnpm build",
   "outputDirectory": "web_app/out"
 }

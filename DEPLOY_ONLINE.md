@@ -24,6 +24,13 @@ tests/                     # Kiểm thử và kiểm toán độc lập
 
 ## Cách A — một dịch vụ Render, một URL cho toàn bộ Agent
 
+1. Mở [trang triển khai đã chọn đúng repository DA301](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Ftiengamingzzt2%2FDA301).
+2. Chủ dự án đăng nhập Render, cho phép truy cập repository nếu được yêu cầu, rồi xem Blueprint từ `render.yaml`. Kiểm tra dịch vụ Docker và gói **Free** trước khi triển khai.
+3. Khi dịch vụ báo Live, mở URL Render được cấp. URL này phục vụ cả giao diện và xử lý Python, không cần key OpenAI/Gemini và không cần nối thêm API khác.
+4. Chạy bộ chuẩn, duyệt đủ bốn điểm, tải ZIP và kiểm tra báo cáo. Chỉ sau bước này mới ghi URL vào hồ sơ nộp.
+
+Đăng nhập ở bước 2 dành cho chủ dự án quản lý hosting; người sử dụng Agent không phải đăng nhập. Gói Free có thể ngủ sau 15 phút không có yêu cầu và cần khoảng một phút khởi động lại: [giới hạn gói Free của Render](https://render.com/docs/free). Phiên đang duyệt nằm trong RAM, nên nếu máy chủ khởi động lại phải chạy lại phiên; tải kết quả về máy sau khi hoàn tất.
+
 Kết nối repository GitHub, chọn nhánh chứa cấu trúc này, tạo Web Service bằng Docker với Docker Context `.` và Dockerfile `./Dockerfile`. Có thể dùng Blueprint `render.yaml`. Health check là `/api/health`.
 
 Docker có hai giai đoạn: Node 24 build Next.js thành các tệp tĩnh; Python 3.12 phục vụ cả Web và FastAPI. `DA301_STATIC_EXPORT=1` buộc UI gọi API trên cùng URL. `DA301_STATIC_DIR` trong Docker trỏ tới bản UI đã build. Không cần dịch vụ Node hoặc tên miền API thứ hai.
@@ -37,6 +44,8 @@ URL công khai chỉ được điền vào hồ sơ sau khi triển khai thành 
 Với cấu hình `vercel.json` ở gốc repository, đặt **Root Directory = `.`**. Vercel chạy cài đặt và build trong `web_app`, rồi phục vụ `web_app/out`. Cấu hình này sửa trường hợp Vercel phục vụ thư mục gốc không có trang index, dẫn đến 404.
 
 Trước khi build, đặt `NEXT_PUBLIC_API_URL` thành URL HTTPS của backend Python đã hoạt động, ví dụ URL dịch vụ Render. Phải deploy lại frontend sau khi đổi biến môi trường. Nếu chưa có backend, giao diện có thể mở nhưng sẽ báo API chưa kết nối và chưa chạy được phân tích.
+
+Trong Vercel, mở **Project → Settings → Environment Variables**, đặt `NEXT_PUBLIC_API_URL` bằng URL dịch vụ Python thực tế, rồi **Redeploy**. `vercel.json` không ghi đè biến này bằng địa chỉ tunnel. Không dùng địa chỉ localhost.run đã hết hạn. Nếu dùng URL Render cho cả Web và API theo cách A thì không cần cấu hình Vercel.
 
 Nếu giữ cách triển khai Next.js trực tiếp từ **Root Directory = `web_app`**, dùng `web_app/vercel.json` với framework Next.js và không bật biến xuất tĩnh; lúc này bỏ các override build/output từ cách Root Directory gốc. Không trộn hai cấu hình thư mục.
 
