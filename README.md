@@ -6,7 +6,7 @@
 
 Data Analytics Agent phân tích hiệu quả bán hàng và rủi ro hạn sử dụng. Bài làm trả lời cửa hàng và nhóm hàng nào đóng góp vào biến động lợi nhuận gộp giữa Q3–Q4/2025 và giao dịch cận hạn có đặc điểm gì. Dữ liệu bán hàng trong đề là giả lập, đơn vị tiền là VNĐ. [Đề bài gốc](https://docs.google.com/document/d/1uqHFUOWb8hsozHm5QSb625zgVUrZbTrX/edit)
 
-**URL Agent trực tuyến:** https://da301-tuoi-moi-ngay.onrender.com/ — Web và API cùng máy chủ, không cần đăng nhập hoặc key AI. [Link Vercel](https://da301-three.vercel.app/) chuyển tới bản này theo cấu hình `vercel.json`. Không phụ thuộc máy local hoặc tunnel.
+**URL Agent trực tuyến:** https://da301-tuoi-moi-ngay.onrender.com/ — Web và API cùng máy chủ, không cần đăng nhập hoặc key AI. Địa chỉ sử dụng và nộp bài là URL Render ở trên. Cấu hình chuyển hướng Vercel đã có trong mã nhưng link Vercel cũ chưa được xác nhận áp dụng bản phát hành mới. Không phụ thuộc máy local hoặc tunnel.
 
 **Rà soát mới nhất, 07/12/2026:** 40/40 test đạt. Phiên HTTPS công khai đã chạy đủ bốn bước duyệt, kiểm tra biểu đồ và sáu KPI, màn hình 390 px, tải 47 tệp và đối chiếu SHA-256. [Bằng chứng triển khai online](outputs/logs/render_public_demo.json). Các báo cáo và log trước đó được giữ nguyên theo từng lần kiểm thử.
 
